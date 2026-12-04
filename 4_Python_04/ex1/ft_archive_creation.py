@@ -8,13 +8,13 @@ from typing import IO
 # either a better alternative shall be seek or prepare explanation
 if __name__ == '__main__':
     if len(s.argv) != 2:
-        print(f"Usage {s.argv[0]} <file>\n")
+        print(f"Usage: {s.argv[0]} <file>\n")
         s.exit()
     print("=== Cyber Archivess Recovery ===")
     file_view: str = s.argv[1]
     print(f"Accessing file '{file_view}'")
     try:
-        fd: IO = open(file_view, 'r')
+        fd: IO[str] = open(file_view, 'r')
         fd_read: str = fd.read(-1)
         print(f"---\n\n{fd_read}\n\n---")
         fd.close()

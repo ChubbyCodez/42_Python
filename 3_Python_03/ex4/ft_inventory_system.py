@@ -16,7 +16,7 @@ class InvalidParameter(InventoryError):
     def __init__(self, para: str = "Unknown parameter error") -> None:
         super().__init__(f"Error - invalid parameter: '{para}'")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return super().__str__()
 
 
@@ -24,7 +24,7 @@ class InvalidQuantity(InventoryError):
     def __init__(self, num: int = 0):
         super().__init__(f"Error - quantity should be at least 1, given {num}")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return super().__str__()
 
 
@@ -32,7 +32,7 @@ class RedundantItem(InventoryError):
     def __init__(self, loot: str = "Unknown redundancy error"):
         super().__init__(f"Redundant item '{loot}' - discarding")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return super().__str__()
 
 
@@ -46,11 +46,12 @@ class InventorySystem:
             self.slot_validation(i)
 
     def slot_validation(self, weapon: str) -> None:
+        loot: str = ""
         try:
             slot: dict[str, int] = {}
             if weapon.count(":") != 1:
                 raise InvalidParameter(weapon)
-            loot: str = weapon.split(":")[0]
+            loot = weapon.split(":")[0]
             if loot in self._player_inventory.keys():
                 raise RedundantItem(loot)
             slot[loot] = int(weapon.split(":")[1])
@@ -67,7 +68,7 @@ class InventorySystem:
     def add_slot(self, slot: str) -> None:
         self.slot_validation(slot)
 
-    def get_inventory(self) -> dict:
+    def get_inventory(self) -> dict[str, int]:
         return self._player_inventory
 
 
